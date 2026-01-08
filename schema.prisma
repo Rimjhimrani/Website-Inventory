@@ -1,0 +1,23 @@
+// schema.prisma
+model Company {
+  id                String   @id // e.g., "AGILO001"
+  name              String
+  adminEmail        String   @unique
+  password          String   // Hashed
+  tolerance         Int      @default(30)
+  idealDays         Int      @default(30)
+  pfepLocked        Boolean  @default(false)
+  parts             Part[]
+}
+
+model Part {
+  id                String   @id @default(uuid())
+  companyId         String
+  partNo            String
+  description       String?
+  unitPrice         Float    @default(0)
+  rmInQty           Float    @default(0)
+  avgConsumption    Float    @default(0)
+  vendorName        String?
+  company           Company  @relation(fields: [companyId], references: [id])
+}
